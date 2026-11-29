@@ -4,8 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Media Query</title>
-    <link rel="stylesheet" href="screen.css" media="screen">
-    <link rel="stylesheet" href="print.css" media="print">
+    <style>
+        @media screen{
+            body{background-color: lightblue;}
+        }
+        @media print{
+            body{background-color: seagreen;}
+        }
+    </style>
 </head>
 <body>
     <h1>Lorem ipsum dolor sit amet</h1>

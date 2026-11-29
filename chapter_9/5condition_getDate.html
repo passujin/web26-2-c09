@@ -5,17 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JavaScript Basic</title>
     <script>
-        //Data객체를 선언합니다.
+        // Date 객체를 선언합니다.
         let date = new Date();
+        
         //요소를 추출합니다.
         let year = date.getFullYear();
         let month = date.getMonth() + 1;
-        let day = date.getDate(); 
-        let hour = date.getHours();
-        let minute = date.getMinutes();
-        let second = date.getSeconds();
-        
-        alert(year + "년 " + month + "월 " + day + "일 " + hour + "시 " + minute + "분 " + second + "초");
+        let day = date.getDay();
+        let hours = date.getHours();
+        let minutes = date.getMinutes();
+        let seconds = date.getSeconds();
+
+        alert(year + '-' + month +'-' + day + '-' + hours + ':' + minutes + ':' + seconds);
+
     </script>
 </head>
 <body>
