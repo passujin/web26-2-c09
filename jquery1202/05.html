@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>input_preview</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<label for="name">이름 입력</label>
+<input id="name" placeholder="이름을 입력하세요" />
+<p>미리보기: <strong id="preview">아직 입력되지 않음</strong></p>
+<script>
+$(function () {
+  $('#name').on('input', function () {
+    const name = $(this).val();
+    $('#preview').text(name || '아직 입력되지 않음');
+  });
+});
+</script>
+</body>
+</html>

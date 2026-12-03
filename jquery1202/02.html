@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>css_basic</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<p id="colorText" class="sample">오늘의 색은 무엇일까요?</p>
+<button id="paint">색상 바꾸기</button>
+<script>
+$(function () {
+  $('#paint').on('click', function () {
+    $('#colorText').css({ color: '#6d28d9', backgroundColor: '#ede9fe', padding: '14px' });
+  });
+});
+</script>
+</body>
+</html>

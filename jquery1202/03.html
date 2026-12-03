@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>hide_show</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<p id="secret" class="sample">🔎 숨겨진 학습 힌트: 선택자를 확인하세요.</p>
+<button id="hideBtn">숨기기</button>
+<button id="showBtn">보이기</button>
+<script>
+$(function () {
+  $('#hideBtn').on('click', function () { $('#secret').hide(); });
+  $('#showBtn').on('click', function () { $('#secret').show(); });
+});
+</script>
+</body>
+</html>

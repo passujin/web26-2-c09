@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>공부할 때 듣는 음악 추천</title>
+
+    <!-- ====================================== -->
+    <!-- 2. 블로그 CSS -->
+    <!-- ====================================== -->
+
+    <!-- 1. 초기화 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+        }
+
+        a { text-decoration: none; }
+        li { list-style: none; }
+    </style>
+
+    <!-- 기본 클래스 -->
+    <style>
+        .pull-left { float: left; }
+        .pull-right { float: right; }
+    </style>
+
+    <!-- 2. 페이지 구성 -->
+    <style>
+        body {
+            width: 960px;
+            margin: 0 auto;
+            background: #E6E6E6;
+        }
+
+        #page-wrapper {
+            background: white;
+            margin: 40px 0;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+        }
+    </style>
+
+    <!-- 3. 헤더 구성 -->
+    <style>
+        #main-header { padding: 40px 50px; }
+
+        .master-title {
+            font-size: 30px;
+            color: #181818;
+        }
+
+        .master-description {
+            font-size: 15px;
+            font-weight: 500;
+            color: #383838;
+        }
+    </style>
+
+    <!-- 4. 내비게이션 및 풀다운 메뉴 구성 -->
+    <style>
+        #main-navigation {
+            border-top: 1px solid #C8C8C8;
+            border-bottom: 1px solid #C8C8C8;
+            margin-bottom: 20px;
+            height: 40px;
+        }
+
+        .outer-menu-item {
+            float: left;
+            position: relative;
+        }
+
+        .outer-menu-item:hover {
+            background: black;
+            color: white;
+        }
+
+        .menu-title {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            padding: 5px 20px;
+        }
+
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .inner-menu-item > a {
+            display: block;
+            padding: 5px 10px;
+            color: black;
+        }
+
+        .inner-menu-item > a:hover {
+            background: black;
+            color: white;
+        }
+    </style>
+
+    <!-- 5. 검색 양식 추가 -->
+    <style>
+        .search-bar {
+            height: 26px;
+            padding: 7px;
+        }
+
+        .input-search {
+            display: block;
+            float: left;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
+            border-radius: 15px 0 0 15px;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            width: 120px;
+            height: 24px;
+            padding: 0 0 0 10px;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        .input-search:focus {
+            border-color: rgba(82, 168, 236, 0.8);
+            outline: 0;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 50px;
+            height: 26px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid #CCCCCC;
+            margin-left: -1px;
+            vertical-align: top;
+            display: inline-block;
+        }
+    </style>
+
+    <!-- 6. 본문 구성 -->
+    <style>
+        #content { overflow: hidden; }
+
+        #main-section {
+            float: left;
+            width: 710px;
+        }
+
+        #main-aside {
+            float: right;
+            width: 200px;
+        }
+    </style>
+
+    <!-- 본문 포스트 -->
+    <style>
+        article {
+            padding: 0 10px 20px 10px;
+            border-bottom: 1px solid #C8C8C8;
+        }
+
+        .article-header { padding: 20px 0; }
+
+        .article-title {
+            font-size: 25px;
+            font-weight: 500;
+            padding-bottom: 10px;
+        }
+
+        .article-date { font-size: 13px; }
+        .article-body { font-size: 14px; }
+    </style>
+
+    <!-- 사이드 메뉴 -->
+    <style>
+        .aside-list { padding: 10px 0 30px 0; }
+
+        .aside-list > h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .aside-list li a {
+            margin-left: 8px;
+            font-size: 13px;
+            color: #6C6C6C;
+        }
+    </style>
+
+    <!-- ====================================== -->
+    <!-- 4. [창작] 공부 음악 추천 기능 CSS -->
+    <!-- ====================================== -->
+    <style>
+        /* 본문 안내 문구와 분류 상자 */
+        .article-guide { font-size: 13px; color: #6C6C6C; padding-bottom: 10px; }
+        .filter-bar { font-size: 13px; margin-bottom: 10px; }
+        .filter-bar select { padding: 3px 6px; font-size: 13px; }
+
+        /* 곡 목록 */
+        #song-list > li {
+            overflow: hidden;
+            padding: 12px 0;
+            border-top: 1px dashed #C8C8C8;
+        }
+        .song-info { float: left; width: 560px; }
+        .song-title { font-size: 15px; font-weight: 600; color: #181818; }
+        .song-meta { font-size: 12px; color: #6C6C6C; }
+        .mood-tag {
+            display: inline-block;
+            padding: 0 7px;
+            margin-right: 6px;
+            border-radius: 8px;
+            background: #E6E6E6;
+            color: #383838;
+        }
+        .song-reason { font-size: 13px; color: #383838; }
+        .like-button {
+            float: right;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border: 1px solid #181818;
+            border-radius: 12px;
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .like-button.liked { background: black; color: white; }
+        #empty-message { display: none; padding: 20px 0; text-align: center; color: #6C6C6C; font-size: 14px; }
+
+        /* 곡 추천 폼 */
+        #song-form label { display: block; margin: 10px 0 4px; font-size: 13px; font-weight: 600; }
+        #song-form input[type="text"],
+        #song-form select,
+        #song-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px;
+            border: 1px solid #CCCCCC;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        #song-form button {
+            margin-top: 12px;
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            background: black;
+            color: white;
+            cursor: pointer;
+        }
+        #form-message { margin-top: 8px; font-size: 13px; }
+        #form-message.error { color: #D33333; }
+        #form-message.success { color: #2A8A4A; }
+
+        /* 사이드 찜 목록 */
+        #like-count { color: #D33333; }
+        #liked-list li { margin-left: 8px; font-size: 13px; color: #6C6C6C; }
+
+        /* 푸터 */
+        #main-footer { padding: 15px 0; text-align: center; font-size: 13px; }
+        #main-footer a { color: #383838; }
+    </style>
+
+    <!-- ====================================== -->
+    <!-- 5. jQuery -->
+    <!-- ====================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            /* [교재 기존 기능] 풀다운 메뉴 - hover() (과제 이벤트 개수에서 제외)
+               선택자: .outer-menu-item → 상단 메뉴(분위기별 / 플레이리스트 / 공부 팁)
+               화면 변화: 마우스를 올리면 .inner-menu 가 펼쳐지고, 벗어나면 접힘 */
+            $('.outer-menu-item').hover(function () {
+                $(this).find('.inner-menu').stop().slideDown(200);
+            }, function () {
+                $(this).find('.inner-menu').stop().slideUp(200);
+            });
+
+            /* 공통 함수: 검색어와 분위기 조건으로 곡 목록을 다시 보여 줌
+               읽는 값: #search-input 의 값, #mood-select 의 값
+               사용 메서드: .val() .each() .toggle() .text()
+               화면 변화: 조건에 맞는 곡만 보이고 '보이는 곡' 개수가 바뀜, 0곡이면 #empty-message 표시 */
+            function applyFilter() {
+                var keyword = $.trim($('#search-input').val()).toLowerCase();
+                var mood = $('#mood-select').val();
+                var visible = 0;
+
+                $('#song-list > li').each(function () {
+                    var title = $(this).find('.song-title').text().toLowerCase();
+                    var artist = $(this).find('.song-artist').text().toLowerCase();
+                    var matchText = keyword === '' || title.indexOf(keyword) > -1 || artist.indexOf(keyword) > -1;
+                    var matchMood = mood === 'all' || $(this).attr('data-mood') === mood;
+                    var show = matchText && matchMood;
+                    $(this).toggle(show);
+                    if (show) { visible++; }
+                });
+
+                $('#visible-count').text(visible);
+                $('#total-count').text($('#song-list > li').length);
+                $('#empty-message').toggle(visible === 0);
+            }
+
+            /* [이벤트 1] input - 곡명 실시간 검색
+               선택자: #search-input → 내비게이션 오른쪽 검색창(교재의 .input-search)
+               사용자 행동: 글자를 입력하거나 지울 때마다 실행
+               화면 변화: 곡명·아티스트에 검색어가 들어 있는 곡만 남음 */
+            $('#search-input').on('input', function () {
+                applyFilter();
+            });
+
+            /* [이벤트 2] change - 분위기 선택 시 목록 분류
+               선택자: #mood-select → '추천 곡 목록' 글 안의 분위기 선택 상자
+               사용자 행동: 다른 분위기를 골랐을 때 실행
+               화면 변화: 선택한 분위기(data-mood)의 곡만 남음 */
+            $('#mood-select').on('change', function () {
+                applyFilter();
+            });
+
+            /* [이벤트 3] click - 찜 버튼 / 분위기 메뉴 링크 (click 은 1종으로 셈)
+               (1) $('#song-list').on('click', '.like-button') : 이벤트 위임
+                   → 새로 등록한 곡의 찜 버튼도 동작
+                   화면 변화: 찜 ↔ 찜 취소, 사이드 '내 찜' 개수(#like-count)와 목록(#liked-list) 변경
+               (2) a[data-mood] : 상단 '분위기별' 하위 메뉴와 사이드 '카테고리' 링크
+                   화면 변화: #mood-select 값을 바꾸고 change 를 발생시켜 목록 분류 */
+            $('#song-list').on('click', '.like-button', function () {
+                $(this).toggleClass('liked');
+                $(this).text($(this).hasClass('liked') ? '♥ 찜 취소' : '♡ 찜하기');
+                updateLikes();
+            });
+
+            $('a[data-mood]').on('click', function (event) {
+                event.preventDefault();
+                $('#mood-select').val($(this).attr('data-mood')).trigger('change');
+            });
+
+            // 찜 개수와 사이드 찜 목록 갱신 (곡 제목은 .text()로 넣어 안전하게 표시)
+            function updateLikes() {
+                var $liked = $('#song-list .like-button.liked');
+                $('#like-count').text($liked.length);
+                $('#liked-list').empty();
+                if ($liked.length === 0) {
+                    $('<li>').text('아직 찜한 곡이 없어요').appendTo('#liked-list');
+                }
+                $liked.each(function () {
+                    var title = $(this).closest('li').find('.song-title').text();
+                    $('<li>').text('♥ ' + title).appendTo('#liked-list');
+                });
+            }
+
+            /* [이벤트 4] submit - 곡 추천 글 등록
+               선택자: #song-form → '곡 추천하기' 글 안의 폼
+               사용자 행동: '추천 등록' 버튼을 누르거나 입력창에서 Enter
+               확인 조건: 빈 값·공백만 입력 / 곡명 40자·아티스트 30자 초과 /
+                         분위기 미선택 / 추천 이유 5~100자 벗어남 / 이미 있는 곡명
+               화면 변화: 오류면 빨간 안내문, 성공이면 목록 맨 위에 새 곡 추가.
+                         입력값은 .text()로 넣어 태그를 입력해도 글자 그대로 보임 */
+            $('#song-form').on('submit', function (event) {
+                event.preventDefault();   // 새로고침 막기
+
+                var title = $.trim($('#new-title').val());
+                var artist = $.trim($('#new-artist').val());
+                var mood = $('#new-mood').val();
+                var reason = $.trim($('#new-reason').val());
+
+                if (title === '' || artist === '' || reason === '') {
+                    return showMessage('곡명, 아티스트, 추천 이유를 모두 입력하세요.', true);
+                }
+                if (title.length > 40 || artist.length > 30) {
+                    return showMessage('곡명은 40자, 아티스트는 30자 이하로 입력하세요.', true);
+                }
+                if (mood === '') {
+                    return showMessage('분위기를 선택하세요.', true);
+                }
+                if (reason.length < 5 || reason.length > 100) {
+                    return showMessage('추천 이유는 5~100자로 입력하세요.', true);
+                }
+                var duplicate = false;
+                $('#song-list .song-title').each(function () {
+                    if ($(this).text().toLowerCase() === title.toLowerCase()) { duplicate = true; }
+                });
+                if (duplicate) {
+                    return showMessage('이미 목록에 있는 곡입니다.', true);
+                }
+
+                // 새 곡 항목 만들기 - 사용자가 입력한 값은 모두 .text()로 넣음
+                var $li = $('<li>').attr('data-mood', mood);
+                var $info = $('<div>').addClass('song-info').appendTo($li);
+                $('<p>').addClass('song-title').text(title).appendTo($info);
+                var $meta = $('<p>').addClass('song-meta').appendTo($info);
+                $('<span>').addClass('mood-tag').text(mood).appendTo($meta);
+                $('<span>').addClass('song-artist').text(artist).appendTo($meta);
+                $('<p>').addClass('song-reason').text(reason).appendTo($info);
+                $('<button>').attr('type', 'button').addClass('like-button').text('♡ 찜하기').appendTo($li);
+                $('#song-list').prepend($li);
+
+                this.reset();
+                showMessage("'" + title + "' 곡이 추천 목록에 등록되었습니다.", false);
+                applyFilter();   // 현재 검색·분류 조건을 새 곡에도 적용
+            });
+
+            // 내비게이션 검색 폼: 검색은 input 이벤트로 이미 동작하므로 새로고침만 막음 (submit 은 1종으로 셈)
+            $('.search-bar form').on('submit', function (event) {
+                event.preventDefault();
+                applyFilter();
+            });
+
+            function showMessage(message, isError) {
+                $('#form-message').text(message).removeClass('error success').addClass(isError ? 'error' : 'success');
+            }
+
+            applyFilter();   // 처음 열 때 곡 개수 표시
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- 1. 블로그 HTML (교재 기본 구조 유지) -->
+    <!-- ====================================== -->
+
+    <!-- 전체 페이지 -->
+    <div id="page-wrapper">
+
+        <!-- 헤더 -->
+        <header id="main-header">
+            <hgroup>
+                <h1 class="master-title">공부할 때 듣는 음악</h1>
+                <h2 class="master-description">공부 분위기에 맞는 곡을 찾는 학생을 위한 추천 블로그</h2>
+            </hgroup>
+        </header>
+
+        <!-- 내비게이션 (교재의 풀다운 메뉴 구조 유지) -->
+        <nav id="main-navigation">
+
+            <div class="pull-left">
+                <ul class="outer-menu">
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title">분위기별</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-mood="all">전체</a></li>
+                            <li class="inner-menu-item"><a href="#" data-mood="집중">집중</a></li>
+                            <li class="inner-menu-item"><a href="#" data-mood="잔잔">잔잔</a></li>
+                            <li class="inner-menu-item"><a href="#" data-mood="새벽">새벽</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title">플레이리스트</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#list-article">추천 곡 목록</a></li>
+                            <li class="inner-menu-item"><a href="#form-article">곡 추천하기</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="outer-menu-item">
+                        <span class="menu-title">공부 팁</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#tip-article">음악 고르는 법</a></li>
+                            <li class="inner-menu-item"><a href="#like-box">내 찜 목록</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+            <!-- 검색창 (교재의 .input-search 를 곡 검색에 사용) -->
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form>
+                        <input type="text" class="input-search" id="search-input" placeholder="곡명·아티스트">
+                        <input type="submit" class="input-search-submit" value="검색">
+                    </form>
+                </div>
+            </div>
+
+        </nav>
+
+        <!-- 본문 -->
+        <div id="content">
+
+            <!-- 게시글 영역 -->
+            <section id="main-section">
+
+                <article id="list-article">
+                    <div class="article-header">
+                        <h1 class="article-title">추천 곡 목록</h1>
+                        <p class="article-date">보이는 곡 <strong id="visible-count">0</strong>곡 / 전체 <strong id="total-count">0</strong>곡</p>
+                    </div>
+
+                    <div class="article-body">
+                        <p class="article-guide">검색창에 곡명을 입력하거나 분위기를 골라 보세요. 마음에 드는 곡은 찜할 수 있어요.</p>
+                        <div class="filter-bar">
+                            분위기:
+                            <select id="mood-select">
+                                <option value="all">전체</option>
+                                <option value="집중">집중</option>
+                                <option value="잔잔">잔잔</option>
+                                <option value="새벽">새벽</option>
+                            </select>
+                        </div>
+
+                        <ul id="song-list">
+                            <li data-mood="집중">
+                                <div class="song-info">
+                                    <p class="song-title">Clair de Lune</p>
+                                    <p class="song-meta"><span class="mood-tag">집중</span><span class="song-artist">Debussy</span></p>
+                                    <p class="song-reason">가사가 없어서 암기 과목 공부할 때 좋아요.</p>
+                                </div>
+                                <button type="button" class="like-button">♡ 찜하기</button>
+                            </li>
+                            <li data-mood="잔잔">
+                                <div class="song-info">
+                                    <p class="song-title">Rainy Library</p>
+                                    <p class="song-meta"><span class="mood-tag">잔잔</span><span class="song-artist">Lofi Study Lab</span></p>
+                                    <p class="song-reason">빗소리가 섞인 로파이라 마음이 차분해져요.</p>
+                                </div>
+                                <button type="button" class="like-button">♡ 찜하기</button>
+                            </li>
+                            <li data-mood="새벽">
+                                <div class="song-info">
+                                    <p class="song-title">Midnight Notes</p>
+                                    <p class="song-meta"><span class="mood-tag">새벽</span><span class="song-artist">Moonlight Piano</span></p>
+                                    <p class="song-reason">밤샘 시험공부할 때 졸리지 않을 정도의 템포예요.</p>
+                                </div>
+                                <button type="button" class="like-button">♡ 찜하기</button>
+                            </li>
+                            <li data-mood="집중">
+                                <div class="song-info">
+                                    <p class="song-title">Focus Flow</p>
+                                    <p class="song-meta"><span class="mood-tag">집중</span><span class="song-artist">Deep Work Beats</span></p>
+                                    <p class="song-reason">코딩 과제할 때 일정한 비트가 집중을 도와줘요.</p>
+                                </div>
+                                <button type="button" class="like-button">♡ 찜하기</button>
+                            </li>
+                        </ul>
+                        <p id="empty-message">조건에 맞는 곡이 없습니다.</p>
+                    </div>
+                </article>
+
+                <article id="form-article">
+                    <div class="article-header">
+                        <h1 class="article-title">곡 추천하기</h1>
+                        <p class="article-date">공부할 때 좋았던 곡을 다른 학생에게 추천해 주세요</p>
+                    </div>
+
+                    <div class="article-body">
+                        <form id="song-form" novalidate>
+                            <label for="new-title">곡명 (1~40자)</label>
+                            <input type="text" id="new-title">
+                            <label for="new-artist">아티스트 (1~30자)</label>
+                            <input type="text" id="new-artist">
+                            <label for="new-mood">분위기</label>
+                            <select id="new-mood">
+                                <option value="">-- 선택하세요 --</option>
+                                <option value="집중">집중</option>
+                                <option value="잔잔">잔잔</option>
+                                <option value="새벽">새벽</option>
+                            </select>
+                            <label for="new-reason">추천 이유 (5~100자)</label>
+                            <textarea id="new-reason" rows="3"></textarea>
+                            <button type="submit">추천 등록</button>
+                            <p id="form-message"></p>
+                        </form>
+                    </div>
+                </article>
+
+                <article id="tip-article">
+                    <div class="article-header">
+                        <h1 class="article-title">음악 고르는 법</h1>
+                        <p class="article-date">공부 종류에 따라 다르게 골라 보세요</p>
+                    </div>
+
+                    <div class="article-body">
+                        <p>암기할 때는 가사가 없는 피아노나 클래식이, 문제를 풀 때는 일정한 비트의 로파이가 좋습니다.</p>
+                        <br>
+                        <p>밤에는 템포가 너무 느리면 졸릴 수 있으니 중간 템포를 고르고, 음량은 작게 유지하세요.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- 사이드 메뉴 -->
+            <aside id="main-aside">
+
+                <div class="aside-list">
+                    <h3>카테고리</h3>
+                    <ul>
+                        <li><a href="#" data-mood="all">전체 곡</a></li>
+                        <li><a href="#" data-mood="집중">집중할 때</a></li>
+                        <li><a href="#" data-mood="잔잔">마음이 급할 때</a></li>
+                        <li><a href="#" data-mood="새벽">새벽 공부</a></li>
+                    </ul>
+                </div>
+
+                <div class="aside-list" id="like-box">
+                    <h3>내 찜 <span id="like-count">0</span>곡</h3>
+                    <ul id="liked-list">
+                        <li>아직 찜한 곡이 없어요</li>
+                    </ul>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- 푸터 -->
+        <footer id="main-footer">
+            <a href="#">공부 음악 추천 블로그 · ITCookBook HTML5 Programming 예제 응용</a>
+        </footer>
+
+    </div>
+
+</body>
+</html>
